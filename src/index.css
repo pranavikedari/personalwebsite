@@ -43,3 +43,41 @@
     }
   }
 }
+
+/* Homepage name: each letter is written in from left to right, one after another. */
+.name-letter {
+  animation: name-write 0.6s cubic-bezier(0.3, 0.7, 0.4, 1) calc(var(--i) * 90ms + 150ms) both;
+}
+@keyframes name-write {
+  from { clip-path: inset(-20% 100% -20% -20%); translate: 0 6%; }
+  65% { translate: 0 -2%; }
+  to { clip-path: inset(-20% -20% -20% -20%); translate: 0 0; }
+}
+/* A faint wobble, like lines redrawn frame by frame. */
+.name-boil { filter: url(#name-boil); }
+@media (prefers-reduced-motion: reduce) {
+  .name-letter { animation: none; }
+  .name-boil { filter: none; }
+}
+
+/* A newly recommended book drops onto the shelf. */
+.book-drop {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: book-drop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes book-drop {
+  from { transform: translateY(-60px) rotate(-8deg); opacity: 0; }
+  60% { opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-drop { animation: none; }
+}
+
+/* The bookshelf's scroll box: a thin ink scrollbar, and the shelf fades out at the top and bottom edges. */
+.shelf-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #1e1b20 transparent;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 1.75rem, #000 calc(100% - 1.75rem), transparent 100%);
+}
